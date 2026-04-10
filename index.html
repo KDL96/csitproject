@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Nike Store – Show Shop</title>
+</head>
+
+<body>
+  <nav id="nav" aria-label="Main navigation">
+    <div class="navTop">
+      <div class="navItem brand">
+        <img src="./img/sneakers.png" alt="Show Shop logo" height="40" />
+        <a href="index.html" class="brand-title">Show Shop</a>
+      </div>
+
+      <div class="navItem center-search">
+        <div class="search" role="search" aria-label="Site search">
+          <input type="search" placeholder="Search products, collections..." class="searchInput" aria-label="Search" />
+          <button class="searchBtn" aria-label="Search">
+            <img src="./img/search.png" width="20" height="20" alt="" />
+          </button>
+        </div>
+      </div>
+
+      <div class="navItem right-actions">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+          🌙
+        </button>
+        <span class="limitedOffer" aria-hidden="true">Limited Offer!</span>
+        <button id="openCartBtn" class="authLink">Cart</button>
+        <a id="loginLink" href="hello.html" class="authLink">Sign in</a>
+        <button id="logoutBtn" class="authLink" style="display: none">
+          Sign out
+        </button>
+        <div class="navItem user-info" id="userInfo" style="display: none">
+          <span>Welcome, <strong id="userName"></strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="navBottom" role="navigation" aria-label="Product categories"></div>
+  </nav>
+
+  <main>
+    <section class="slider" aria-label="Featured collection">
+      <div class="sliderWrapper" role="list"></div>
+    </section>
+
+    <section class="features" aria-label="Site features">
+      <div class="feature">
+        <img src="./img/shipping.png" alt="" class="featureIcon" />
+        <span class="featureTitle">FREE SHIPPING</span>
+        <span class="featureDesc">Free worldwide shipping on all orders.</span>
+      </div>
+      <div class="feature">
+        <img class="featureIcon" src="./img/return.png" alt="" />
+        <span class="featureTitle">30 DAYS RETURN</span>
+        <span class="featureDesc">No question return and easy refund in 14 days.</span>
+      </div>
+      <div class="feature">
+        <img class="featureIcon" src="./img/gift.png" alt="" />
+        <span class="featureTitle">GIFT CARDS</span>
+        <span class="featureDesc">Buy gift cards and use coupon codes easily.</span>
+      </div>
+      <div class="feature">
+        <img class="featureIcon" src="./img/contact.png" alt="" />
+        <span class="featureTitle">CONTACT US!</span>
+        <span class="featureDesc">Keep in touch via email and support system.</span>
+      </div>
+    </section>
+
+    <section class="product" id="product" aria-labelledby="product-heading">
+      <img src="./img/air.png" alt="Air Force product" class="productImg" loading="lazy" />
+      <div class="productDetails">
+        <h1 id="product-heading" class="productTitle">AIR FORCE</h1>
+        <h2 class="productPrice">$199</h2>
+        <p class="productDesc">
+          Premium comfort with a classic silhouette – built for style and
+          performance.
+        </p>
+        <div class="colors" aria-label="Choose color"></div>
+        <div class="thumbnails" aria-label="Product views"></div>
+        <div class="sizes" aria-label="Choose size"></div>
+        <div class="productActions">
+          <button id="addToCartBtn" class="productButton secondary">ADD TO CART</button>
+          <button id="buyNowBtn" class="productButton">BUY NOW!</button>
+        </div>
+      </div>
+
+      <aside class="payment" aria-label="Checkout" hidden>
+        <h1 class="payTitle">Personal Information</h1>
+        <label>Name and Surname</label>
+        <input type="text" placeholder="John Doe" class="payInput" />
+        <label>Phone Number</label>
+        <input type="text" placeholder="+1 234 5678" class="payInput" />
+        <label>Address</label>
+        <input type="text" placeholder="Elton St 21 22-145" class="payInput" />
+
+        <h1 class="payTitle">Card Information</h1>
+        <div class="cardIcons">
+          <img src="./img/visa.png" width="40" alt="Visa" class="cardIcon" />
+          <img src="./img/master.png" width="40" alt="Mastercard" class="cardIcon" />
+        </div>
+        <input type="password" class="payInput" placeholder="Card Number" />
+        <div class="cardInfo">
+          <input type="text" placeholder="mm" class="payInput sm" aria-label="expiry month" />
+          <input type="text" placeholder="yyyy" class="payInput sm" aria-label="expiry year" />
+          <input type="text" placeholder="cvv" class="payInput sm" aria-label="cvv" />
+        </div>
+        <button class="payButton">Checkout!</button>
+        <button class="close" aria-label="Close checkout">X</button>
+      </aside>
+    </section>
+
+    <section class="gallery" aria-label="Gallery">
+      <div class="galleryItem">
+        <h1 class="galleryTitle">Be Yourself!</h1>
+        <img
+          src="https://images.pexels.com/photos/9295809/pexels-photo-9295809.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500"
+          alt="" class="galleryImg" loading="lazy" />
+      </div>
+      <div class="galleryItem">
+        <img
+          src="https://images.pexels.com/photos/1040427/pexels-photo-1040427.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500"
+          alt="" class="galleryImg" loading="lazy" />
+        <h1 class="galleryTitle">This is the First Day of Your New Life</h1>
+      </div>
+      <div class="galleryItem">
+        <h1 class="galleryTitle">Just Do it!</h1>
+        <img
+          src="https://images.pexels.com/photos/7856965/pexels-photo-7856965.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500"
+          alt="" class="galleryImg" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="newSeason">
+      <div class="nsItem">
+        <img
+          src="https://images.pexels.com/photos/4753986/pexels-photo-4753986.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500"
+          alt="" class="nsImg" loading="lazy" />
+      </div>
+      <div class="nsItem">
+        <h3 class="nsTitleSm">WINTER NEW ARRIVALS</h3>
+        <h1 class="nsTitle">New Season</h1>
+        <h1 class="nsTitle">New Collection</h1>
+        <a href="#nav"><button class="nsButton">CHOOSE YOUR STYLE</button></a>
+      </div>
+      <div class="nsItem">
+        <img
+          src="https://images.pexels.com/photos/7856965/pexels-photo-7856965.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500"
+          alt="" class="nsImg" loading="lazy" />
+      </div>
+    </section>
+  </main>
+
+  <div class="cartPanel" aria-hidden="true">
+    <div class="cartHeader">
+      <h2>Your Cart</h2>
+      <button class="closeCart" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cartItems"></div>
+    <div class="cartFooter">
+      <div class="cartTotalRow">
+        <span>Total</span>
+        <strong class="cartTotal">$0.00</strong>
+      </div>
+      <button id="checkoutCart" class="payButton">Checkout</button>
+    </div>
+  </div>
+
+  <div class="aboutPanel" aria-hidden="true">
+    <div class="aboutCard">
+      <button class="closeAbout" aria-label="Close about">✕</button>
+      <h2>About Show Shop</h2>
+      <p>
+        Show Shop is built for modern sneaker lovers who want fast, stylish,
+        and reliable shopping. We curate premium shoes, support secure checkout,
+        and keep every product page fresh with real-time previews.
+      </p>
+      <p>
+        Our mission is to make your next pair feel personal: from bold court
+        classics to trail-ready runners, every option is designed to move with
+        you.
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footerLeft">
+      <div class="footerMenu">
+        <h1 class="fMenuTitle">About Us</h1>
+        <ul class="fList">
+          <li class="fListItem">
+            <button id="aboutBtn" class="footerAction">Our Story</button>
+          </li>
+          <li class="fListItem">Contact</li>
+          <li class="fListItem">Careers</li>
+          <li class="fListItem">Affiliates</li>
+          <li class="fListItem">Stores</li>
+        </ul>
+      </div>
+      <div class="footerMenu">
+        <h1 class="fMenuTitle">Useful Links</h1>
+        <ul class="fList">
+          <li class="fListItem">Support</li>
+          <li class="fListItem">Refund</li>
+          <li class="fListItem">FAQ</li>
+          <li class="fListItem">Feedback</li>
+          <li class="fListItem">Stories</li>
+        </ul>
+      </div>
+      <div class="footerMenu">
+        <h1 class="fMenuTitle">Products</h1>
+        <ul class="fList">
+          <li class="fListItem">Air Force</li>
+          <li class="fListItem">Air Jordan</li>
+          <li class="fListItem">Blazer</li>
+          <li class="fListItem">Crater</li>
+          <li class="fListItem">Hippie</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footerRight">
+      <div class="footerRightMenu">
+        <h1 class="fMenuTitle">Subscribe to our newsletter</h1>
+        <div class="fMail">
+          <input type="email" placeholder="your@email.com" class="fInput" aria-label="newsletter email" />
+          <button class="fButton">Join!</button>
+        </div>
+      </div>
+      <div class="footerRightMenu">
+        <h1 class="fMenuTitle">Follow Us</h1>
+        <div class="fIcons">
+          <img src="./img/facebook.png" alt="facebook" class="fIcon" />
+          <img src="./img/twitter.png" alt="twitter" class="fIcon" />
+          <img src="./img/instagram.png" alt="instagram" class="fIcon" />
+          <img src="./img/whatsapp.png" alt="whatsapp" class="fIcon" />
+        </div>
+      </div>
+      <div class="footerRightMenu">
+        <span class="copyright">@Lama Dev. All rights reserved. 2022.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" aria-live="polite" style="
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        display: none;
+        background: #111;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        z-index: 10000;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      "></div>
+
+  <script src="./products.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    // Theme toggle functionality
+    const themeToggle = document.getElementById("themeToggle");
+    const html = document.documentElement;
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem("theme") || "light";
+    html.setAttribute("data-theme", savedTheme);
+    themeToggle.textContent = savedTheme === "dark" ? "☀️" : "🌙";
+
+    themeToggle.addEventListener("click", () => {
+      const currentTheme = html.getAttribute("data-theme");
+      const newTheme = currentTheme === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", newTheme);
+      localStorage.setItem("theme", newTheme);
+      themeToggle.textContent = newTheme === "dark" ? "☀️" : "🌙";
+    });
+
+    // Auth management
+    (function () {
+      const API_URL = window.API_URL || "http://localhost:4000";
+      const loginLink = document.getElementById("loginLink");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const userInfo = document.getElementById("userInfo");
+      const userName = document.getElementById("userName");
+      const toast = document.getElementById("toast");
+
+      function showToast(msg, time = 3000) {
+        toast.textContent = msg;
+        toast.style.display = "block";
+        setTimeout(() => (toast.style.display = "none"), time);
+      }
+
+      async function fetchWithAuth(url, opts = {}) {
+        const token = localStorage.getItem("accessToken");
+        opts.headers = opts.headers || {};
+        if (token) opts.headers["Authorization"] = "Bearer " + token;
+        return fetch(url, opts);
+      }
+
+      async function tryRefresh() {
+        try {
+          const res = await fetch(API_URL + "/api/auth/refresh", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+          });
+          if (!res.ok) return false;
+          const data = await res.json();
+          if (data.accessToken) {
+            localStorage.setItem("accessToken", data.accessToken);
+            return true;
+          }
+          return false;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      async function checkAuth() {
+        const token = localStorage.getItem("accessToken");
+        if (!token) return setLoggedOut();
+
+        let meRes = await fetchWithAuth(API_URL + "/api/auth/me");
+        if (meRes.status === 401) {
+          const ok = await tryRefresh();
+          if (!ok) return setLoggedOut();
+          meRes = await fetchWithAuth(API_URL + "/api/auth/me");
+        }
+        if (!meRes.ok) return setLoggedOut();
+        const data = await meRes.json();
+        setLoggedIn(data.user);
+      }
+
+      function setLoggedIn(user) {
+        loginLink.style.display = "none";
+        logoutBtn.style.display = "inline-block";
+        userInfo.style.display = "inline-block";
+        userName.textContent = user.name || user.email;
+      }
+
+      function setLoggedOut() {
+        loginLink.style.display = "inline-block";
+        logoutBtn.style.display = "none";
+        userInfo.style.display = "none";
+        localStorage.removeItem("accessToken");
+      }
+
+      logoutBtn.addEventListener("click", async () => {
+        try {
+          await fetch(API_URL + "/api/auth/logout", {
+            method: "POST",
+            credentials: "include",
+          });
+        } catch (e) { }
+        setLoggedOut();
+        showToast("Signed out");
+      });
+
+      checkAuth();
+      window.__auth = { checkAuth, tryRefresh };
+    })();
+  </script>
+</body>
+
+</html>

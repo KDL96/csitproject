@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in – Show Shop</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body class="login-page">
+  <a href="index.html" style="
+        position: fixed;
+        left: 18px;
+        top: 12px;
+        color: #9d9dff;
+        text-decoration: none;
+        z-index: 100;
+      ">← Back to shop</a>
+
+  <button id="themeToggle" class="theme-toggle-login" aria-label="Toggle dark mode">
+    🌙
+  </button>
+
+  <div class="login-container">
+    <div class="login-box fade-in scale-in" role="dialog" aria-labelledby="welcomeHeading">
+      <img class="welcome-logo" src="./img/sneakers.png" alt="Show Shop logo" />
+      <h1 id="welcomeHeading">Welcome Back</h1>
+      <p class="subtitle">
+        Sign in to access your account, orders and fast checkout.
+      </p>
+
+      <div style="width: 100%; max-width: 420px; margin: 0 auto">
+        <!-- Google Sign-In Button -->
+        <div id="g_id_onload" data-client_id="YOUR_GOOGLE_CLIENT_ID" data-callback="handleGoogleLogin"
+          data-auto_prompt="false"></div>
+        <div class="g_id_signin" data-type="standard" data-size="large" data-theme="filled_blue"
+          data-text="continue_with" data-shape="rectangular" data-logo_alignment="left" data-width="400"></div>
+
+        <!-- Alternative Google button for manual setup -->
+        <button id="google-btn-manual" class="google-button" style="display: none">
+          <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+            <path fill="#EA4335"
+              d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+            <path fill="#4285F4"
+              d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+            <path fill="#FBBC05"
+              d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+            <path fill="#34A853"
+              d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+          </svg>
+          Continue with Google
+        </button>
+
+        <div class="or-divider">or – sign in with email</div>
+
+        <form id="loginForm" class="login-form" novalidate>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="hello@example.com" required autocomplete="email" />
+          </div>
+
+          <div class="form-group password-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password"
+              minlength="6" />
+            <button type="button" id="togglePassword" aria-label="Toggle password visibility">
+              👁️
+            </button>
+          </div>
+
+          <button type="submit" class="btn primary" id="submitBtn">
+            Sign in
+          </button>
+        </form>
+
+        <div class="extra-links">
+          <a href="#" id="forgotPassword">Forgot password?</a>
+          <span>·</span>
+          <a href="#" id="createAccount">Create account</a>
+        </div>
+
+        <div id="feedback" role="status" aria-live="polite" style="margin-top: 12px"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.API_URL = window.API_URL || "http://localhost:4000";
+  </script>
+  <script src="script.php"></script>
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const html = document.documentElement;
+
+    const savedTheme = localStorage.getItem("theme") || "light";
+    html.setAttribute("data-theme", savedTheme);
+    themeToggle.textContent = savedTheme === "dark" ? "☀️" : "🌙";
+
+    themeToggle.addEventListener("click", () => {
+      const currentTheme = html.getAttribute("data-theme");
+      const newTheme = currentTheme === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", newTheme);
+      localStorage.setItem("theme", newTheme);
+      themeToggle.textContent = newTheme === "dark" ? "☀️" : "🌙";
+    });
+
+    // Google Sign-In callback
+    async function handleGoogleLogin(response) {
+      const feedback = document.getElementById("feedback");
+      try {
+        feedback.textContent = "Signing in with Google...";
+        feedback.className = "";
+
+        const res = await fetch(window.API_URL + "/api/auth/google", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ credential: response.credential }),
+        });
+
+        if (!res.ok) {
+          throw new Error("Google sign-in failed");
+        }
+
+        const data = await res.json();
+        if (data.accessToken) {
+          localStorage.setItem("accessToken", data.accessToken);
+          feedback.textContent = "Success! Redirecting...";
+          feedback.className = "success";
+          setTimeout(() => (window.location.href = "index.html"), 700);
+        }
+      } catch (error) {
+        feedback.textContent = error.message || "Google sign-in failed";
+        feedback.className = "error";
+      }
+    }
+
+    // Create account
+    document
+      .getElementById("createAccount")
+      .addEventListener("click", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        if (!email || !password) {
+          const feedback = document.getElementById("feedback");
+          feedback.textContent =
+            "Please enter email and password to register";
+          feedback.className = "error";
+          return;
+        }
+
+        // Show registration form or handle inline registration
+        if (confirm("Create a new account with this email?")) {
+          registerUser(email, password);
+        }
+      });
+
+    async function registerUser(email, password) {
+      const feedback = document.getElementById("feedback");
+      const submitBtn = document.getElementById("submitBtn");
+
+      try {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Creating account...";
+        feedback.textContent = "Creating your account...";
+        feedback.className = "";
+
+        const res = await fetch(window.API_URL + "/api/auth/register", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email,
+            password,
+            name: email.split("@")[0],
+          }),
+        });
+
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.error || "Registration failed");
+        }
+
+        const data = await res.json();
+        if (data.accessToken) {
+          localStorage.setItem("accessToken", data.accessToken);
+          feedback.textContent = "Account created! Redirecting...";
+          feedback.className = "success";
+          setTimeout(() => (window.location.href = "index.html"), 700);
+        }
+      } catch (error) {
+        feedback.textContent = error.message;
+        feedback.className = "error";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Sign in";
+      }
+    }
+
+    // Forgot password
+    document
+      .getElementById("forgotPassword")
+      .addEventListener("click", (e) => {
+        e.preventDefault();
+        alert(
+          "Password reset functionality would be implemented here. For demo, use: demo@example.com / password123"
+        );
+      });
+  </script>
+  <script src="script.php"></script>
+</body>
+
+</html>
